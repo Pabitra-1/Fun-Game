@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Your Animal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px 16px;
+            font-family: 'Nunito', 'Segoe UI', sans-serif;
+            color: #fff;
+            background: linear-gradient(160deg, #0f2a2e, #17463f 55%, #2c6e4f);
+            overflow-x: hidden;
+        }
+
+        /* soft glowing blobs behind the card */
+        body::before, body::after {
+            content: "";
+            position: fixed;
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.45;
+            z-index: -1;
+            animation: drift 12s ease-in-out infinite alternate;
+        }
+        body::before { background: #ffb347; top: -80px; left: -60px; }
+        body::after  { background: #3ddc97; bottom: -100px; right: -60px; animation-delay: -6s; }
+
+        .container {
+            width: 100%;
+            max-width: 440px;
+            padding: 40px 28px 28px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.09);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 28px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+        }
+
+        h1 {
+            font-family: 'Fredoka', 'Segoe UI', sans-serif;
+            font-size: clamp(28px, 8vw, 36px);
+            margin-bottom: 14px;
+        }
+
+        #welcome {
+            display: inline-block;
+            max-width: 100%;
+            overflow-wrap: anywhere;
+            padding: 6px 18px;
+            font-weight: 700;
+            color: #ffe29a;
+            background: rgba(255, 226, 154, 0.12);
+            border-radius: 50px;
+            margin-bottom: 14px;
+        }
+
+        .intro { color: #cfe8dd; line-height: 1.5; margin-bottom: 24px; }
+
+        #result {
+            min-height: 210px;
+            margin-bottom: 24px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 2px dashed rgba(255, 255, 255, 0.22);
+            border-radius: 22px;
+        }
+
+        /* shown before the first pick and after reset */
+        #result:empty::before { content: "❓"; font-size: 72px; opacity: 0.7; }
+
+        .emoji { font-size: 96px; line-height: 1.15; }
+
+        .name {
+            font-family: 'Fredoka', 'Segoe UI', sans-serif;
+            font-size: 24px;
+            text-transform: capitalize;
+            color: #ffe29a;
+        }
+
+        .buttons { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+        button {
+            padding: 14px 24px;
+            font: 700 16px 'Nunito', 'Segoe UI', sans-serif;
+            border-radius: 50px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+        }
+
+        .find {
+            color: #3b2400;
+            background: linear-gradient(135deg, #ffd76a, #ff9f43);
+            box-shadow: 0 8px 20px rgba(255, 159, 67, 0.35);
+        }
+
+        .reset { color: #fff; background: transparent; border-color: rgba(255, 255, 255, 0.35); }
+
+        button:hover { transform: translateY(-3px); }
+        button:active { transform: translateY(0) scale(0.97); }
+        button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+        .find:hover { box-shadow: 0 12px 26px rgba(255, 159, 67, 0.5); }
+        .reset:hover { background: rgba(255, 255, 255, 0.12); }
+
+        .footer { margin-top: 24px; font-size: 13px; color: #a9cfc0; }
+
+        @keyframes appear {
+            from { opacity: 0; transform: scale(0.4) rotate(-12deg); }
+            70%  { transform: scale(1.06) rotate(3deg); }
+            to   { opacity: 1; transform: scale(1) rotate(0); }
+        }
+
+        @keyframes drift { to { transform: translate(60px, 40px) scale(1.15); } }
+
+        @media (prefers-reduced-motion: reduce) {
+            * { animation: none !important; transition: none !important; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+        <h1>🐾 Find Your Animal</h1>
+
+        <p id="welcome">Welcome!</p>
+
+        <p class="intro">Click the button and discover which animal you are!</p>
+
+        <div id="result" aria-live="polite"></div>
+
+        <div class="buttons">
+            <button class="find" onclick="findAnimal()">✨ Find My Animal</button>
+            <button class="reset" onclick="resetAnimal()">↻ Reset</button>
+        </div>
+
+        <div class="footer">Discover your wild side! 🌿</div>
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
